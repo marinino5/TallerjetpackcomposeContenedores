@@ -6,8 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -114,5 +117,95 @@ fun Taller() {
             text = "Nice work!",
             fontSize = 16.sp
         )
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+fun TallerParte2() {
+
+    val c1 = Color(0xFFEADDFF)
+    val c2 = Color(0xFFD0BCFF)
+    val c3 = Color(0xFFB69DF8)
+    val c4 = Color(0xFFF6EDFF)
+
+    Column(modifier = Modifier.fillMaxSize()) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            Cuadrante(
+                titulo = "Text composable",
+                descripcion = "Displays text and follows the recommended Material Design guidelines.",
+                color = c1,
+                modifier = Modifier.weight(1f)
+            )
+
+            Cuadrante(
+                titulo = "Image composable",
+                descripcion = "Creates a composable that lays out and draws a given Painter class object.",
+                color = c2,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            Cuadrante(
+                titulo = "Row composable",
+                descripcion = "A layout composable that places its children in a horizontal sequence.",
+                color = c3,
+                modifier = Modifier.weight(1f)
+            )
+
+            Cuadrante(
+                titulo = "Column composable",
+                descripcion = "A layout composable that places its children in a vertical sequence.",
+                color = c4,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+fun Cuadrante(
+    titulo: String,
+    descripcion: String,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .background(color)
+            .padding(16.dp)
+
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = titulo,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp),
+                textAlign = TextAlign.Center
+            )
+
+            Text(
+                text = descripcion,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Justify
+            )
+        }
     }
 }
