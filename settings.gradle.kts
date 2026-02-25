@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "TallerGitGithubApp"
 include(":app")
+include(":app")
+ 

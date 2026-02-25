@@ -2,4 +2,6 @@
 <resources>
 
     <style name="Theme.TallerGitGithubApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.JetpackcomposeContenedores" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>
